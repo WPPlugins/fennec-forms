@@ -1,0 +1,23 @@
+{
+	"slug": "newsletter",
+	"title": "Newsletter signup",
+	"description": "Email, first name, and interests, with explicit consent. Short on purpose.",
+	"icon": "megaphone",
+	"order": 50,
+	"fields": [
+		{ "key": "email", "type": "email", "label": "Email", "required": true, "width": "half", "placeholder": "you@example.com" },
+		{ "key": "first_name", "type": "text", "label": "First name", "width": "half" },
+		{ "key": "interests", "type": "checkbox", "label": "What would you like to hear about?", "options": [ "New products", "Tips and how-tos", "Events near me" ] },
+		{ "key": "consent", "type": "consent", "label": "Consent", "required": true, "config": { "text": "Send me the newsletter. I can unsubscribe anytime." } },
+		{ "key": "source", "type": "hidden", "label": "Signup page", "placeholder": "{page_url}" }
+	],
+	"settings": {
+		"submit_label": "Subscribe",
+		"success_message": "You're on the list. Check your inbox for a welcome note.",
+		"notify_enabled": false,
+		"confirm_enabled": true,
+		"confirm_field": "email",
+		"confirm_subject": "Welcome aboard",
+		"confirm_message": "Thanks for subscribing to {site_name}. You'll hear from us about once a month, and every email has an unsubscribe link."
+	}
+}

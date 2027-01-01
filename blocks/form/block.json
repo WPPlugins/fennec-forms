@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "fennec/form",
+	"title": "Fennec Form",
+	"category": "widgets",
+	"icon": "feedback",
+	"description": "Embed a form built with Fennec Forms.",
+	"keywords": [ "form", "contact", "fennec" ],
+	"textdomain": "fennec-forms",
+	"attributes": {
+		"formId": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./editor.js"
+}

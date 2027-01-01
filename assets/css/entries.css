@@ -1,0 +1,517 @@
+/* Fennec Forms — Entries, Tools, and payment settings. WordPress admin conventions with Fennec accents. */
+
+/* ---------- Entries list ---------- */
+.fennec-entries-switch {
+	display: inline-block;
+	margin: 0 0 0 10px;
+	vertical-align: middle;
+}
+
+.fennec-entries-switch select {
+	min-width: 16rem;
+	max-width: 100%;
+}
+
+.fennec-entries .subsubsub {
+	margin-bottom: 8px;
+}
+
+.fennec-entries-filters {
+	clear: both;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 8px 12px;
+	padding: 12px 14px;
+	margin: 8px 0 10px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.fennec-filter {
+	display: grid;
+	gap: 3px;
+}
+
+.fennec-filter > span {
+	font-size: 12px;
+	font-weight: 600;
+	color: #50575e;
+}
+
+.fennec-filter input[type="search"] {
+	min-width: 18rem;
+}
+
+.fennec-filter-clear {
+	align-self: center;
+}
+
+.fennec-columns {
+	position: relative;
+	display: inline-block;
+	margin: 0 0 6px;
+}
+
+.fennec-columns > summary {
+	list-style: none;
+}
+
+.fennec-columns > summary::-webkit-details-marker {
+	display: none;
+}
+
+.fennec-columns__panel {
+	position: absolute;
+	z-index: 20;
+	top: calc(100% + 4px);
+	left: 0;
+	min-width: 16rem;
+	max-height: 22rem;
+	overflow: auto;
+	padding: 12px 14px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.fennec-columns__panel fieldset {
+	display: grid;
+	gap: 6px;
+	margin-bottom: 10px;
+}
+
+.fennec-columns__panel legend {
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+
+.fennec-entries-table .column-star {
+	width: 2.2em;
+	padding-left: 0;
+	padding-right: 0;
+	text-align: center;
+}
+
+.fennec-entries-table .column-payment {
+	width: 14em;
+}
+
+@media screen and (min-width: 783px) {
+
+	/* Room for the row actions on one line, so rows stay compact. */
+	.fennec-entries-table .column-primary {
+		width: 22em;
+	}
+}
+
+@media screen and (max-width: 782px) {
+
+	/* Phone layout: star sits beside the checkbox, and the primary cell shows no column-name label. */
+	.fennec-entries-table tbody td.column-star {
+		float: left;
+		width: 2.2em;
+		padding: 11px 0 0;
+	}
+
+	/* Outranks core's `.wp-list-table tr:not(.inline-edit-row):not(.no-items) td:not(.check-column)::before`. */
+	.wp-list-table.fennec-entries-table tr:not(.inline-edit-row):not(.no-items) td.column-star::before,
+	.wp-list-table.fennec-entries-table tr:not(.inline-edit-row):not(.no-items) td.column-primary::before {
+		content: none;
+		display: none;
+	}
+
+	/* Core hides the top bulk actions here; Export stays, on its own line. */
+	.fennec-entries-export {
+		float: none;
+		margin: 0 0 10px;
+	}
+}
+
+.fennec-star {
+	color: #8c8f94;
+	text-decoration: none;
+}
+
+.fennec-star:hover,
+.fennec-star:focus,
+.fennec-star.is-starred {
+	color: #b8860b;
+}
+
+.fennec-empty {
+	color: #8c8f94;
+}
+
+.fennec-entry-id {
+	color: #646970;
+	font-size: 12px;
+}
+
+.fennec-note-count {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	color: #646970;
+	font-size: 12px;
+}
+
+.fennec-note-count .dashicons {
+	font-size: 15px;
+	width: 15px;
+	height: 15px;
+}
+
+.fennec-entries-table .fennec-entry--unread td,
+.fennec-entries-table .fennec-entry--unread .row-title {
+	font-weight: 600;
+}
+
+.fennec-entries-table .fennec-entry--unread th.check-column {
+	box-shadow: inset 3px 0 0 #b8860b;
+}
+
+.fennec-entries-empty {
+	clear: both;
+	padding: 2rem 2.5rem;
+	margin-top: 10px;
+	background: #faf6f1;
+	border-left: 4px solid #b8860b;
+}
+
+.fennec-entries-empty p {
+	margin: 0;
+	font-size: 14px;
+}
+
+/* ---------- Pills and payment badges ---------- */
+.fennec-pill,
+.fennec-pay {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 1.7;
+	font-weight: 500;
+	background: #f0f0f1;
+	color: #3c434a;
+	vertical-align: middle;
+}
+
+.fennec-pill .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+}
+
+.fennec-pill--star {
+	background: #faf6f1;
+	color: #8b6914;
+}
+
+.fennec-pill--spam,
+.fennec-pill--trash,
+.fennec-pay--failed {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.fennec-pay--paid {
+	background: #edfaef;
+	color: #00602b;
+}
+
+.fennec-pay--pending,
+.fennec-pay--processing {
+	background: #fcf9e8;
+	color: #6e4b00;
+}
+
+.fennec-pay--refunded,
+.fennec-pay--partially_refunded,
+.fennec-pay--abandoned {
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.fennec-pay__amount {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.fennec-muted {
+	color: #646970;
+}
+
+/* ---------- Single entry ---------- */
+.fennec-back {
+	margin: 12px 0 0;
+}
+
+.fennec-entry-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 20px;
+	align-items: start;
+	margin-top: 12px;
+}
+
+@media (max-width: 960px) {
+	.fennec-entry-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+.fennec-entry-main > * + * {
+	margin-top: 20px;
+}
+
+.fennec-entry-layout .postbox .hndle {
+	margin: 0;
+	padding: 10px 12px;
+	font-size: 14px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.fennec-entry-actions ul {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+}
+
+.fennec-entry-actions li {
+	margin: 0;
+}
+
+.fennec-entry-actions .button {
+	width: 100%;
+	text-align: center;
+}
+
+.fennec-entry-actions__quiet {
+	padding-top: 6px;
+	font-size: 12px;
+}
+
+.fennec-entry-actions .submitdelete {
+	color: #b32d2e;
+}
+
+.fennec-entry-meta,
+.fennec-entry-payment dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 14px;
+	margin: 14px 0 0;
+}
+
+.fennec-entry-payment dl {
+	margin-top: 0;
+}
+
+.fennec-entry-meta dt,
+.fennec-entry-payment dt {
+	color: #646970;
+}
+
+.fennec-entry-meta dd,
+.fennec-entry-payment dd {
+	margin: 0;
+}
+
+.fennec-notes__list {
+	margin: 0 0 12px;
+	list-style: none;
+}
+
+.fennec-note {
+	margin: 0 0 10px;
+	padding: 8px 10px;
+	background: #f6f7f7;
+	border-radius: 4px;
+}
+
+.fennec-note--system {
+	background: #faf6f1;
+	border-left: 3px solid #b8860b;
+}
+
+.fennec-note__meta {
+	margin: 0 0 4px;
+	font-size: 12px;
+	color: #50575e;
+}
+
+.fennec-note__meta time {
+	margin-left: 4px;
+}
+
+.fennec-note__delete {
+	float: right;
+	color: #b32d2e;
+}
+
+.fennec-note__body p {
+	margin: 0 0 4px;
+}
+
+.fennec-notes__form textarea {
+	width: 100%;
+	margin-bottom: 6px;
+}
+
+/* ---------- Edit entry ---------- */
+.fennec-entry-edit .form-table td {
+	max-width: 40rem;
+}
+
+.fennec-entry-edit input:where([type="text"], [type="email"], [type="number"], [type="tel"], [type="url"], [type="date"], [type="time"]),
+.fennec-entry-edit select,
+.fennec-entry-edit textarea {
+	width: 100%;
+	max-width: 32rem;
+}
+
+.fennec-entry-edit .fennec-form__parts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 16rem));
+	gap: 8px 12px;
+}
+
+.fennec-entry-edit .fennec-form__part {
+	display: grid;
+	gap: 2px;
+}
+
+.fennec-entry-edit .fennec-form__part--full {
+	grid-column: 1 / -1;
+}
+
+.fennec-entry-edit .fennec-form__sublabel {
+	font-size: 12px;
+	color: #646970;
+}
+
+.fennec-entry-edit .fennec-form__choices {
+	display: grid;
+	gap: 4px;
+}
+
+.fennec-entry-edit .fennec-form__choice {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.fennec-entry-edit tr.has-error th,
+.fennec-entry-edit .fennec-form__error {
+	color: #b32d2e;
+}
+
+.fennec-entry-edit .fennec-form__error {
+	margin: 4px 0 0;
+}
+
+.fennec-entry-edit .fennec-form__required {
+	color: #b32d2e;
+}
+
+/* ---------- Tools / import ---------- */
+.fennec-tools__intro {
+	max-width: 50rem;
+	font-size: 14px;
+}
+
+.fennec-tools__card {
+	max-width: 60rem;
+	margin: 16px 0;
+	padding: 4px 20px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #b8860b;
+}
+
+.fennec-tools__card h3 .count {
+	color: #646970;
+	font-weight: 400;
+}
+
+.fennec-tools__table {
+	margin: 8px 0 12px;
+}
+
+.fennec-tools__empty {
+	max-width: 60rem;
+	padding: 1rem 1.5rem;
+	background: #faf6f1;
+	border-left: 4px solid #b8860b;
+}
+
+.fennec-import-report {
+	max-width: 60rem;
+	margin: 16px 0 24px;
+	padding: 4px 20px 12px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #00a32a;
+}
+
+.fennec-import-report__form + .fennec-import-report__form {
+	border-top: 1px solid #f0f0f1;
+}
+
+.fennec-import-report h4 {
+	margin: 12px 0 4px;
+}
+
+.fennec-import-report__list {
+	margin: 0 0 0 18px;
+	list-style: disc;
+}
+
+.fennec-import-report__list--skipped li {
+	color: #8a2424;
+}
+
+.fennec-import-report__error {
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+/* ---------- Payment settings ---------- */
+.fennec-payments-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	background: #f6f7f7;
+	border-left: 4px solid #c3c4c7;
+}
+
+.fennec-payments-status--ok {
+	background: #edfaef;
+	border-left-color: #00a32a;
+}
+
+.fennec-payments-status--ok .dashicons {
+	color: #00a32a;
+}
+
+.fennec-payments-keys-heading {
+	padding-bottom: 0 !important;
+	font-size: 13px;
+	color: #1d2327;
+}
+
+.fennec-payments-clear {
+	margin-left: 8px;
+	white-space: nowrap;
+}
+
+.fennec-copy {
+	user-select: all;
+}

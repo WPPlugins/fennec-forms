@@ -1,0 +1,10 @@
+{
+	"dependencies": [
+		"react-jsx-runtime",
+		"wp-components",
+		"wp-compose",
+		"wp-element",
+		"wp-primitives"
+	],
+	"version": "d061eef72f0a42ce4d16"
+}

@@ -1,0 +1,26 @@
+{
+	"slug": "event-registration",
+	"title": "Event registration",
+	"description": "Attendees, sessions, and dietary needs, with a follow-up question only when it's needed.",
+	"icon": "calendar",
+	"order": 40,
+	"fields": [
+		{ "key": "name", "type": "name", "label": "Name", "required": true },
+		{ "key": "email", "type": "email", "label": "Email", "required": true, "width": "half" },
+		{ "key": "attendees", "type": "number", "label": "How many people?", "required": true, "width": "half", "placeholder": "1", "config": { "min": 1, "max": 10, "step": 1 } },
+		{ "key": "sessions", "type": "checkbox", "label": "Which sessions will you attend?", "required": true, "options": [ "Morning workshop (9:30)", "Afternoon panel (1:00)", "Evening social (6:00)" ] },
+		{ "key": "diet", "type": "select", "label": "Dietary requirements", "width": "half", "options": [ "None", "Vegetarian", "Vegan", "Gluten-free", "Something else" ], "config": { "default": "None" } },
+		{ "key": "diet_details", "type": "text", "label": "Tell us more", "width": "half", "conditions": { "action": "show", "match": "all", "rules": [ { "field": "diet", "operator": "is", "value": "Something else" } ] } },
+		{ "key": "access", "type": "textarea", "label": "Accessibility needs", "description": "Optional. We'll follow up privately.", "config": { "rows": 3 } },
+		{ "key": "updates", "type": "consent", "label": "Reminders", "config": { "text": "Email me a reminder the day before, plus any schedule changes." } }
+	],
+	"settings": {
+		"submit_label": "Register",
+		"success_message": "You're registered, {field:name}. A confirmation is on its way to {field:email}.",
+		"notify_subject": "Registration: {field:name} ({field:attendees})",
+		"confirm_enabled": true,
+		"confirm_field": "email",
+		"confirm_subject": "You're registered",
+		"confirm_message": "Hi {field:name},\n\nYou're registered. Here are your details:\n\n{all_fields}\n\nSee you there.\n{site_name}"
+	}
+}

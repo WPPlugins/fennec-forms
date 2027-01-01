@@ -1,0 +1,28 @@
+{
+	"slug": "job-application",
+	"title": "Job application",
+	"description": "Role, résumé upload, cover note, and start date. Files are stored privately.",
+	"icon": "people",
+	"order": 30,
+	"fields": [
+		{ "key": "name", "type": "name", "label": "Full name", "required": true },
+		{ "key": "email", "type": "email", "label": "Email", "required": true, "width": "half" },
+		{ "key": "phone", "type": "phone", "label": "Phone", "required": true, "width": "half" },
+		{ "key": "role", "type": "select", "label": "Which role are you applying for?", "required": true, "options": [ "Customer support specialist", "Operations coordinator", "Sales associate", "Something else" ] },
+		{ "key": "role_other", "type": "text", "label": "Which role?", "required": true, "conditions": { "action": "show", "match": "all", "rules": [ { "field": "role", "operator": "is", "value": "Something else" } ] } },
+		{ "key": "resume", "type": "file", "label": "Résumé", "required": true, "config": { "types": "pdf, doc, docx", "max_mb": 10 } },
+		{ "key": "portfolio", "type": "url", "label": "LinkedIn or portfolio", "width": "half", "placeholder": "linkedin.com/in/you" },
+		{ "key": "start_date", "type": "date", "label": "Earliest start date", "width": "half", "config": { "min": "today" } },
+		{ "key": "cover_note", "type": "textarea", "label": "Why this role?", "description": "A few sentences is plenty.", "config": { "rows": 5, "max_length": 3000 } },
+		{ "key": "accuracy", "type": "consent", "label": "Confirmation", "required": true, "config": { "text": "The information in this application is accurate, and you may keep it on file for 12 months." } }
+	],
+	"settings": {
+		"submit_label": "Submit application",
+		"success_message": "Thanks, {field:name}. We have received your application.",
+		"notify_subject": "Application: {field:role} from {field:name}",
+		"confirm_enabled": true,
+		"confirm_field": "email",
+		"confirm_subject": "We received your application",
+		"confirm_message": "Hi {field:name},\n\nThanks for applying for the {field:role} role. We have received your application.\n\n{site_name}"
+	}
+}

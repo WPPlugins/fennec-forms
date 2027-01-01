@@ -1,0 +1,187 @@
+/* Shared shell for WordPress-native Forms, Members and Learn screens. */
+.fui-workspace {
+	--fui-brand-ink: #1e1e1e;
+	background: var(--fui-cream);
+
+	#wpbody-content > .wrap {
+		margin: 24px 28px 48px 8px;
+		max-width: 1440px;
+	}
+
+	.wrap > h1,
+	.wrap > .wp-heading-inline {
+		font-family: var(--fui-font-display);
+		font-weight: 400;
+		font-size: 34px;
+		line-height: 1.2;
+		margin-block: 8px 24px;
+	}
+
+	.wrap h2,
+	.wrap h3 {
+		color: var(--fui-dark);
+	}
+
+	.widefat,
+	.postbox {
+		border-color: var(--fui-line);
+		border-radius: 10px;
+		box-shadow: none;
+	}
+
+	.widefat th,
+	.widefat td {
+		padding: 14px;
+	}
+
+	.striped > tbody > :nth-child(odd) {
+		background: var(--fui-cream);
+	}
+
+	.button {
+		border-radius: 6px;
+		min-height: 36px;
+	}
+
+	.button-primary,
+	.fui .components-button.is-primary {
+		background: var(--fui-gold);
+		border-color: var(--fui-gold);
+		color: var(--fui-brand-ink);
+		font-weight: 600;
+	}
+
+	.button-primary:hover,
+	.button-primary:focus,
+	.fui .components-button.is-primary:hover {
+		background: var(--fui-gold);
+		border-color: var(--fui-gold);
+		color: var(--fui-brand-ink);
+		filter: brightness(0.96);
+	}
+
+	a:focus-visible,
+	button:focus-visible,
+	input:focus-visible,
+	select:focus-visible {
+		outline: 2px solid var(--fui-gold-text);
+		outline-offset: 3px;
+	}
+
+	.fennec-learn-section,
+	.fennec-learn-lessons--pool {
+		border: 1px solid var(--fui-line);
+		border-radius: 10px;
+		padding: 22px;
+	}
+
+	.fennec-learn-section__title {
+		font-size: 18px;
+		min-width: 0;
+	}
+
+	.fennec-learn-empty {
+		border-radius: 10px;
+		background: var(--fui-surface);
+		border-color: var(--fui-gold);
+	}
+
+	.fennec-learn-badge {
+		background: var(--fui-cream-soft);
+		color: var(--fui-dark);
+	}
+}
+
+.fui-workspace-brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 24px 28px;
+	background: #fff;
+	border-bottom: 1px solid var(--fui-line);
+
+	img {
+		object-fit: contain;
+		flex-shrink: 0;
+	}
+
+	> .button {
+		margin-inline-start: auto;
+	}
+}
+
+.fui-workspace-brand__name {
+	display: block;
+	font: 24px/1.2 var(--fui-font-display);
+	overflow-wrap: anywhere;
+}
+
+.fui-workspace-brand__product {
+	display: block;
+	margin-top: 5px;
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--fui-text-muted);
+}
+
+.fui-course-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	gap: 24px;
+	margin-top: 24px;
+}
+
+.fui-course-card {
+	background: #fff;
+	border: 1px solid var(--fui-line);
+	border-radius: 10px;
+	padding: 26px;
+
+	h2 {
+		font: 28px/1.2 var(--fui-font-display);
+		margin: 12px 0 20px;
+		overflow-wrap: anywhere;
+	}
+
+	p {
+		color: var(--fui-text-muted);
+	}
+}
+
+.fui-course-facts {
+	display: flex;
+	gap: 24px;
+	border-block: 1px solid var(--fui-line);
+	padding-block: 16px;
+	margin-block: 20px;
+
+	strong {
+		display: block;
+		color: var(--fui-dark);
+	}
+}
+
+@media (max-width: 782px) {
+
+	.fui-workspace #wpbody {
+		padding-top: 0;
+	}
+
+	.fui-workspace #wpbody-content > .wrap {
+		margin: 20px 12px;
+	}
+
+	.fui-workspace-brand {
+		padding: 64px 12px 18px;
+		flex-wrap: wrap;
+	}
+
+	.fui-workspace .fennec-learn-section {
+		padding: 14px;
+	}
+}
+
+.fui-workspace #wpbody-content a:not(.button) {
+	color: var(--fui-gold-text);
+}

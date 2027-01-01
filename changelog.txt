@@ -1,0 +1,96 @@
+Fennec Forms: older versions
+The current version is in readme.txt.
+
+= 1.1.15 =
+* Every submission needs a valid WordPress security token. Pages from a page cache fetch a fresh one with JavaScript.
+* The entries list, CSV export and bulk actions work on sites that use SQLite. Exports of many entries use less memory.
+* The upload folder check runs once a day and when you save a form with a file field, says exactly what is wrong, and has a "Check now" button.
+* Payments that a visitor finished without coming back to your site are found by scheduled checks. A product without a price keeps a new form a draft.
+* Imports keep merge tags in addresses, report recipients and entries that could not be copied, and can be continued.
+* Answers with an apostrophe, an ampersand or a % sign are saved and exported as typed.
+* Personal data exports include payment details, and erasing reports files that were not removed.
+* Pro notices were removed from the form builder, except one line beside webhooks.
+
+= 1.1.14 =
+* Filters in the entries list accept only known views, payment statuses and real dates.
+
+= 1.1.13 =
+* File uploads are accepted only after a check confirms that the private upload folder is not served over the web. When the check fails or gives no clear answer, uploads are refused and the Fennec Forms screens say why.
+* Opening an entry from a notification email no longer marks it read. The entry screen has a Mark read button.
+* A redirect confirmation can use merge tags in the path and query, not in the host name.
+* The personal data eraser no longer stops at entries that only partly match an address.
+* reCAPTCHA responses without a score are refused, and visitors without a valid IP address share one rate limit.
+
+= 1.1.12 =
+* Tested with WordPress 7.2.
+
+= 1.1.11 =
+* The package includes the webpack configuration and rebuild instructions for the admin bundles.
+
+= 1.1.10 =
+* Entries are imported from Gravity Forms through its own API when Gravity Forms is active.
+
+= 1.1.9 =
+* Turning usage sharing off sends one removal request instead of a repeating one.
+
+= 1.1.8 =
+* Visitor IP addresses are validated before they are hashed or sent to a CAPTCHA provider.
+
+= 1.1.7 =
+* For developers: per-event actions are renamed from fennec_event/{plugin}/{event} to fennec_event_{plugin}_{event}, for example fennec_event_fennec_forms_entry_submitted.
+* A payment is recorded only when Stripe confirms it, on return or through the signed webhook.
+
+= 1.1.6 =
+* Adds privacy policy text and personal data export and erasure.
+* Every screen requires the manage_options capability. For developers: the fennec_forms_capability and fennec_forms_private_dir filters are removed.
+* Every CSV export cell is safe to open in a spreadsheet.
+* Forms carry a WordPress security token, with a signed timestamp of at most 48 hours for cached pages.
+
+= 1.1.5 =
+* Settings, payment keys and imports require an administrator.
+* Uploaded files always stay inside the uploads directory.
+* Uninstalling with "Delete data" on also removes the plugin's stored transients. Short-lived ones (at most 7 days) expire on their own.
+
+= 1.1.4 =
+* Uploaded files are stored in a randomly named folder inside the uploads directory, protected by index.php, .htaccess and web.config. Files from earlier locations are moved there automatically.
+* Fix: a valid file upload no longer logs the PHP warning `Undefined array key "type"`.
+
+= 1.1.3 =
+* Form uploads go through WordPress' own wp_handle_upload().
+* A source file of the admin interface was renamed.
+
+= 1.1.2 =
+* Before accepting an upload, the plugin checks that direct web access to the folder is blocked.
+
+= 1.1.1 =
+* Admin screens escape their markup when it is output, and confirmation prompts no longer use inline event handlers.
+
+= 1.1.0 =
+* Shared Fennec workspace design with clearer typography, surfaces and actions. Supports the optional branding profile configured by a Pro add-on.
+
+= 1.0.3 =
+* Add optional, off-by-default usage sharing with withdrawal, clone detection and bounded daily reporting.
+
+= 1.0.2 =
+* Changed: the free plugin now sends each webhook once and keeps no delivery records. The retry schedule, the delivery log table and the "Retry now" action moved entirely to Fennec Forms Pro (1.1.0 or later), which listens to the new `fennec_forms_webhook_sent` action. Sites running an older Pro add-on see an update notice and no delivery log until Pro is updated.
+* Security: the Stripe webhook address verifies the Stripe signature before anything else.
+* Security: form markup is passed through `wp_kses()` with an explicit allowlist when the block, shortcode or builder preview outputs it, and HTML supplied through the `fennec_forms_access_denied_html` filter is limited to post-safe HTML.
+
+= 1.0.1 =
+* New: "Delete data when the plugin is deleted" checkbox under Fennec Forms → Settings → Data (off by default).
+* Fix: deleting the plugin on a multisite network now cleans up every site that opted in, and clears every site's queued webhook deliveries.
+* Fix: email subjects no longer end with stray punctuation when an optional field is empty.
+* Fix: the builder shows the real upload limit (the smaller of the field setting and the server's limit), matching the form.
+* Fix: the Entries screen opens on the form with the latest entry.
+* Fix: after a failed submission, keyboard focus moves to the error summary.
+* Fix: new Consent fields are required by default.
+* Fix: deleting the plugin with data deletion on also removes saved Stripe and CAPTCHA keys and queued webhook deliveries.
+
+= 1.0.0 =
+* First stable release.
+
+= 0.2.0 =
+* Conditional logic, signed background webhooks, and a suite-wide event system for developers.
+
+= 0.1.0 =
+* First release: builder, entries, notifications, spam protection, block, CSV export.

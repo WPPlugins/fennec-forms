@@ -1,0 +1,23 @@
+{
+	"slug": "contact",
+	"title": "Contact form",
+	"description": "Name, email, topic, and message, with a confirmation email to the sender.",
+	"icon": "envelope",
+	"order": 10,
+	"fields": [
+		{ "key": "name", "type": "name", "label": "Name", "required": true },
+		{ "key": "email", "type": "email", "label": "Email", "required": true, "width": "half", "placeholder": "you@example.com" },
+		{ "key": "phone", "type": "phone", "label": "Phone", "width": "half", "description": "Optional. We only call if you ask us to." },
+		{ "key": "topic", "type": "select", "label": "What's this about?", "options": [ "A question", "Pricing or a quote", "Help with an order", "Something else" ] },
+		{ "key": "message", "type": "textarea", "label": "Message", "required": true, "config": { "rows": 5 } }
+	],
+	"settings": {
+		"submit_label": "Send message",
+		"success_message": "Thanks, {field:name}. We have received your message.",
+		"notify_subject": "New message from {field:name}: {field:topic}",
+		"confirm_enabled": true,
+		"confirm_field": "email",
+		"confirm_subject": "We got your message",
+		"confirm_message": "Hi {field:name},\n\nThanks for getting in touch. We have received your message.\n\n{site_name}"
+	}
+}

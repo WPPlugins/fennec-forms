@@ -1,0 +1,361 @@
+/* Fennec Forms admin — WordPress admin conventions with Fennec accents. */
+.fennec-welcome {
+	margin: 1.5rem 0;
+	padding: 1.75rem 2rem;
+	background: #faf6f1;
+	border-left: 4px solid #b8860b;
+	max-width: 60rem;
+}
+
+.fennec-welcome h2 {
+	margin-top: 0;
+	font-size: 1.4em;
+}
+
+.fennec-welcome__lead {
+	font-size: 14px;
+}
+
+.fennec-welcome__templates {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+	gap: 12px;
+	margin: 1rem 0 0.5rem;
+}
+
+.fennec-welcome__templates li {
+	margin: 0;
+}
+
+.fennec-welcome__template {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	color: #1e1e1e;
+	text-decoration: none;
+}
+
+.fennec-welcome__template strong {
+	color: #8b6914;
+	font-size: 14px;
+}
+
+.fennec-welcome__template:hover,
+.fennec-welcome__template:focus {
+	border-color: #b8860b;
+	color: #1e1e1e;
+}
+
+.fennec-welcome__template:focus {
+	box-shadow: 0 0 0 2px #b8860b;
+	outline: 2px solid transparent;
+}
+
+.fennec-welcome__steps {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 8px 24px;
+	margin-top: 1.25rem;
+	border-top: 1px solid #e0d6c8;
+}
+
+.fennec-welcome__steps h3 {
+	margin: 1rem 0 0.25rem;
+	font-size: 1em;
+}
+
+.fennec-welcome__steps p {
+	margin: 0;
+}
+
+.fennec-welcome__pro {
+	margin: 1.25rem 0 0;
+	color: #50575e;
+}
+
+.fennec-welcome__dismiss {
+	margin-top: 1rem;
+}
+
+.fennec-review-prompt h2 {
+	margin: 0.75em 0 0.25em;
+	font-size: 1.15em;
+}
+
+.fennec-review-prompt__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+	margin: 0.5em 0 0.75em;
+}
+
+.fennec-forms-badge {
+	display: inline-block;
+	padding: 0 0.5em;
+	border-radius: 999px;
+	background: #b8860b;
+	color: #fff;
+	font-size: 11px;
+	line-height: 1.8;
+}
+
+.fennec-builder__layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 20px;
+	align-items: start;
+}
+
+@media (max-width: 960px) {
+	.fennec-builder__layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+.fennec-builder__side .postbox {
+	position: sticky;
+	top: 46px;
+}
+
+.fennec-builder__title {
+	width: 100%;
+	font-size: 1.6em;
+	padding: 6px 10px;
+	margin: 8px 0 4px;
+}
+
+.fennec-fields {
+	display: grid;
+	gap: 10px;
+}
+
+.fennec-field-row {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #b8860b;
+	padding: 10px 14px 14px;
+}
+
+.fennec-field-row__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 8px;
+}
+
+.fennec-field-row__title {
+	font-weight: 600;
+}
+
+.fennec-field-row__tools {
+	display: flex;
+	gap: 10px;
+}
+
+.fennec-field-row__type {
+	margin-right: auto;
+	margin-left: 10px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 11px;
+}
+
+.fennec-field-row__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px 16px;
+}
+
+.fennec-field-row__grid label {
+	display: grid;
+	gap: 4px;
+	font-size: 12px;
+	color: #50575e;
+	align-content: start;
+}
+
+.fennec-field-row__grid .fennec-col-2 {
+	grid-column: span 2;
+}
+
+.fennec-field-row__grid .fennec-col-all,
+.fennec-config {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 782px) {
+	.fennec-field-row__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.fennec-field-row__grid .fennec-col-2 {
+		grid-column: auto;
+	}
+}
+
+.fennec-field-row__grid input[type="text"],
+.fennec-field-row__grid input[type="number"],
+.fennec-field-row__grid select,
+.fennec-field-row__grid textarea {
+	width: 100%;
+	max-width: none;
+}
+
+.fennec-field-row .fennec-field-required {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: #1d2327;
+	font-size: 13px;
+}
+
+.fennec-config {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px 16px;
+}
+
+.fennec-config[hidden] {
+	display: none;
+}
+
+/* Controls that only apply to some types (data-* set by Admin::field_row and builder JS). */
+.fennec-field-row[data-options="0"] .fennec-field-options,
+.fennec-field-row[data-placeholder="0"] .fennec-field-placeholder,
+.fennec-field-row[data-requirable="0"] .fennec-field-required:not(.fennec-config .fennec-field-required),
+.fennec-field-row[data-type="hidden"] .fennec-field-width,
+.fennec-field-row[data-type="page_break"] .fennec-field-width,
+.fennec-field-row[data-type="page_break"] .fennec-field-description {
+	display: none;
+}
+
+.fennec-field-row[data-type="page_break"] {
+	border-left-color: #2271b1;
+	background: #f6f7f7;
+}
+
+.fennec-field-settings {
+	margin-top: 10px;
+}
+
+.fennec-field-settings > summary,
+.fennec-field-logic > summary {
+	cursor: pointer;
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+
+.fennec-entries-filter {
+	margin: 12px 0;
+}
+
+.fennec-entry--unread .row-title {
+	font-weight: 700;
+}
+
+.fennec-entry th {
+	width: 220px;
+}
+
+/* Contextual link to the Pro add-on (shown only while it is not active). */
+.fennec-pro-hint {
+	margin-top: 24px;
+	color: #50575e;
+}
+
+/* Conditional logic editor */
+.fennec-field-logic {
+	margin-top: 12px;
+	padding-top: 10px;
+	border-top: 1px solid #dcdcde;
+}
+
+.fennec-field-logic summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.fennec-field-row[data-type="hidden"] .fennec-field-logic {
+	display: none;
+}
+
+.fennec-rule {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	margin-bottom: 6px;
+}
+
+.fennec-rule .fennec-rule-value[hidden] {
+	display: none;
+}
+
+.fennec-rule .fennec-remove-rule {
+	font-size: 18px;
+	text-decoration: none;
+}
+
+.fennec-secret {
+	user-select: all;
+}
+
+/* Keep Status + Save in view on long forms. */
+@media (min-width: 961px) {
+	.fennec-builder__side .postbox {
+		position: sticky;
+		top: 46px;
+	}
+}
+
+/* After submission */
+.fennec-merge-tags {
+	margin: 0 0 8px;
+	max-width: 60rem;
+}
+
+.fennec-merge-tags summary {
+	cursor: pointer;
+	color: #2271b1;
+}
+
+.fennec-merge-tags dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 4px 14px;
+	margin: 10px 0;
+}
+
+.fennec-merge-tags dd {
+	margin: 0;
+	color: #50575e;
+}
+
+.fennec-confirmation {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+}
+
+.fennec-merge-tags code {
+	cursor: copy;
+}
+
+.fennec-merge-tags code.is-copied::after {
+	content: " ✓";
+	color: #00a32a;
+}
+
+.fennec-builder:has(input[name="settings[confirmation]"][value="message"]:checked) .fennec-confirm-redirect,
+.fennec-builder:has(input[name="settings[confirmation]"][value="redirect"]:checked) .fennec-confirm-message {
+	display: none;
+}

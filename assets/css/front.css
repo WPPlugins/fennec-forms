@@ -1,0 +1,327 @@
+/**
+ * Fennec Forms front end.
+ *
+ * Inherits the theme's font and colors; override any --fennec-* property on
+ * .fennec-form (or a parent) to restyle, e.g. .fennec-form { --fennec-accent: #b8860b; }
+ */
+.fennec-form {
+	--fennec-accent: var(--wp--preset--color--primary, currentColor);
+	--fennec-error: #b32d2e;
+	--fennec-success: #1a7f37;
+	--fennec-border: color-mix(in srgb, currentColor 28%, transparent);
+	--fennec-muted: color-mix(in srgb, currentColor 68%, transparent);
+	--fennec-field-bg: color-mix(in srgb, currentColor 3%, transparent);
+	--fennec-radius: 8px;
+	--fennec-gap: 1.25rem;
+	--fennec-control-padding: 0.65em 0.8em;
+
+	container-type: inline-size;
+	display: grid;
+	gap: var(--fennec-gap);
+	max-width: 44rem;
+}
+
+/* Fields hidden by conditional logic or inactive steps (display rules below would otherwise win). */
+.fennec-form [hidden] {
+	display: none !important;
+}
+
+/* 6-column grid so fields can sit full / half / third width. */
+.fennec-form__grid {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: var(--fennec-gap) 1rem;
+}
+
+.fennec-form__field {
+	grid-column: span 6;
+	display: grid;
+	gap: 0.4em;
+	align-content: start;
+	min-width: 0;
+}
+
+.fennec-form__field--w-half {
+	grid-column: span 3;
+}
+
+.fennec-form__field--w-third {
+	grid-column: span 2;
+}
+
+@container (max-width: 34rem) {
+	.fennec-form__field--w-half,
+	.fennec-form__field--w-third {
+		grid-column: span 6;
+	}
+}
+
+.fennec-form__field fieldset {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.4em;
+	min-width: 0;
+}
+
+.fennec-form__label {
+	font-weight: 600;
+	padding: 0;
+}
+
+.fennec-form__required {
+	color: var(--fennec-error);
+}
+
+.fennec-form__hint {
+	margin: 0;
+	font-size: 0.85em;
+	color: var(--fennec-muted);
+}
+
+.fennec-form input[type="file"] {
+	font: inherit;
+	max-width: 100%;
+}
+
+.fennec-form input[type="file"]::file-selector-button {
+	font: inherit;
+	margin-right: 0.75em;
+	padding: 0.45em 0.9em;
+	border: 1px solid var(--fennec-border);
+	border-radius: var(--fennec-radius);
+	background: var(--fennec-field-bg);
+	color: inherit;
+	cursor: pointer;
+}
+
+.fennec-form__desc {
+	margin: 0;
+	font-size: 0.9em;
+	color: var(--fennec-muted);
+}
+
+.fennec-form input:where([type="text"], [type="email"], [type="number"], [type="tel"], [type="url"], [type="date"], [type="time"]),
+.fennec-form select,
+.fennec-form textarea {
+	width: 100%;
+	box-sizing: border-box;
+	font: inherit;
+	padding: var(--fennec-control-padding);
+	border: 1px solid var(--fennec-border);
+	border-radius: var(--fennec-radius);
+	background: var(--fennec-field-bg);
+	color: inherit;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fennec-form input:hover,
+.fennec-form select:hover,
+.fennec-form textarea:hover {
+	border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.fennec-form input:focus-visible,
+.fennec-form select:focus-visible,
+.fennec-form textarea:focus-visible {
+	outline: none;
+	border-color: var(--fennec-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--fennec-accent) 25%, transparent);
+}
+
+.fennec-form input[type="checkbox"],
+.fennec-form input[type="radio"] {
+	accent-color: var(--fennec-accent);
+	width: 1.1em;
+	height: 1.1em;
+	margin: 0;
+	flex: none;
+}
+
+.fennec-form__choices {
+	display: grid;
+	gap: 0.5em;
+}
+
+.fennec-form__choice {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.6em;
+	font-weight: 400;
+	cursor: pointer;
+	line-height: 1.4;
+}
+
+.fennec-form__choice input {
+	font: inherit;
+	/* Centre the control on the first line of its (possibly wrapping) text. */
+	margin-top: 0.2em;
+	margin-top: calc((1lh - 1.1em) / 2);
+}
+
+/* Composite fields (name, address). */
+.fennec-form__parts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75em 1rem;
+}
+
+.fennec-form__part {
+	display: grid;
+	gap: 0.25em;
+	grid-column: span 2;
+}
+
+.fennec-form__part--half {
+	grid-column: span 1;
+}
+
+@container (max-width: 30rem) {
+	.fennec-form__part--half {
+		grid-column: span 2;
+	}
+}
+
+.fennec-form__sublabel {
+	font-size: 0.8em;
+	color: var(--fennec-muted);
+}
+
+.fennec-form__section-title {
+	margin: 0.5em 0 0;
+	padding-bottom: 0.35em;
+	border-bottom: 1px solid var(--fennec-border);
+}
+
+.fennec-form__content > :first-child {
+	margin-top: 0;
+}
+
+.fennec-form__content > :last-child {
+	margin-bottom: 0;
+}
+
+/* Errors and states. */
+.fennec-form__field.has-error input,
+.fennec-form__field.has-error select,
+.fennec-form__field.has-error textarea {
+	border-color: var(--fennec-error);
+}
+
+.fennec-form__error {
+	color: var(--fennec-error);
+	margin: 0;
+	font-size: 0.9em;
+}
+
+.fennec-form__errors,
+.fennec-form--success {
+	border-left: 4px solid var(--fennec-error);
+	border-radius: 0 var(--fennec-radius) var(--fennec-radius) 0;
+	padding: 0.85em 1.1em;
+	background: color-mix(in srgb, var(--fennec-error) 7%, transparent);
+}
+
+.fennec-form--success {
+	border-left-color: var(--fennec-success);
+	background: color-mix(in srgb, var(--fennec-success) 8%, transparent);
+}
+
+.fennec-form__errors p,
+.fennec-form__errors ul,
+.fennec-form--success p {
+	margin: 0.25em 0;
+}
+
+.fennec-form__admin-note {
+	font-size: 0.85em;
+	padding: 0.5em 0.75em;
+	background: #fcf9e8;
+	border-left: 4px solid #dba617;
+	color: #1e1e1e;
+	margin: 0;
+}
+
+/* Multi-step. */
+.fennec-form__progress {
+	display: grid;
+	gap: 0.4em;
+}
+
+.fennec-form__progress-track {
+	height: 6px;
+	border-radius: 999px;
+	background: var(--fennec-border);
+	overflow: hidden;
+}
+
+.fennec-form__progress-bar {
+	display: block;
+	height: 100%;
+	width: 0;
+	border-radius: inherit;
+	background: var(--fennec-accent);
+	transition: width 0.25s ease;
+}
+
+.fennec-form__progress-label {
+	margin: 0;
+	font-size: 0.9em;
+	color: var(--fennec-muted);
+}
+
+.fennec-form__step + .fennec-form__step {
+	margin-top: var(--fennec-gap);
+}
+
+.fennec-form--steps-ready .fennec-form__step + .fennec-form__step {
+	margin-top: 0;
+}
+
+.fennec-form__nav,
+.fennec-form__actions {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	margin-top: var(--fennec-gap);
+}
+
+.fennec-form__actions {
+	margin-top: 0;
+}
+
+.fennec-form__next {
+	margin-left: auto;
+}
+
+.fennec-form__prev {
+	font: inherit;
+	background: none;
+	border: 0;
+	padding: 0.5em 0;
+	color: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fennec-form *,
+	.fennec-form__progress-bar {
+		transition: none !important;
+	}
+}
+
+/* Honeypot: hidden from people, present for bots. */
+.fennec-form__hp {
+	position: absolute;
+	left: -10000px;
+	top: auto;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.fennec-form__captcha {
+	margin-top: var(--fennec-gap);
+}

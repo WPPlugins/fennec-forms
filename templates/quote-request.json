@@ -1,0 +1,28 @@
+{
+	"slug": "quote-request",
+	"title": "Quote request",
+	"description": "Service, size and extras.",
+	"icon": "receipt",
+	"order": 20,
+	"fields": [
+		{ "key": "name", "type": "name", "label": "Name", "required": true, "config": { "format": "full" } },
+		{ "key": "email", "type": "email", "label": "Email", "required": true, "width": "half" },
+		{ "key": "phone", "type": "phone", "label": "Phone", "width": "half" },
+		{ "key": "project", "type": "section", "label": "About the job" },
+		{ "key": "service", "type": "radio", "label": "Service", "required": true, "options": [ "Standard clean", "Deep clean", "Move-in or move-out clean" ] },
+		{ "key": "bedrooms", "type": "number", "label": "Bedrooms", "required": true, "width": "half", "placeholder": "3", "config": { "min": 1, "max": 10, "step": 1 } },
+		{ "key": "frequency", "type": "select", "label": "How often?", "width": "half", "options": [ "Just once", "Every week", "Every two weeks", "Every month" ] },
+		{ "key": "extras", "type": "checkbox", "label": "Extras", "options": [ "Inside the oven", "Inside the fridge", "Interior windows", "Laundry and folding" ] },
+		{ "key": "preferred_date", "type": "date", "label": "Preferred date", "width": "half", "config": { "min": "today" } },
+		{ "key": "notes", "type": "textarea", "label": "Anything we should know?", "placeholder": "Pets, parking, access codes…", "config": { "rows": 3 } }
+	],
+	"settings": {
+		"submit_label": "Request my quote",
+		"success_message": "Thanks, {field:name}. We have received your quote request.",
+		"notify_subject": "Quote request: {field:service} ({field:bedrooms} bedrooms)",
+		"confirm_enabled": true,
+		"confirm_field": "email",
+		"confirm_subject": "Your quote request",
+		"confirm_message": "Hi {field:name},\n\nThanks for asking for a quote. Here's what you sent us:\n\n{all_fields}\n\n{site_name}"
+	}
+}

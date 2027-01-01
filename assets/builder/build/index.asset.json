@@ -1,0 +1,13 @@
+{
+	"dependencies": [
+		"fennec-admin-ui",
+		"react-jsx-runtime",
+		"wp-components",
+		"wp-dom-ready",
+		"wp-element",
+		"wp-hooks",
+		"wp-i18n",
+		"wp-primitives"
+	],
+	"version": "8064095a8b985eec6ac4"
+}
